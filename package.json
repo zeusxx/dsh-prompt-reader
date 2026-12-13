@@ -1,0 +1,41 @@
+{
+  "name": "dsh-prompt-reader",
+  "version": "0.1.0",
+  "description": "Read sent prompts as Markdown in DeepSeek Harness. Check the source of one message or switch a text block to monospace. DSH 已发消息阅读器，按条核对源码，按块切换字体。",
+  "author": "zeusxx",
+  "license": "MIT",
+  "icon": "./assets/icon-180.png",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "assets/icon-180.png",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --check client.js && node --test test/reader.test.mjs"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": { "inject": [], "platform": "web" },
+    "engines": { "dsh": "0.2.2-rc.5 || 0.3.0-rc.1" }
+  },
+  "keywords": [
+    "dsh", "dsh-plugin", "deepseek-harness", "markdown", "user-message",
+    "prompt-reader", "source-view", "code-block", "提示词", "用户消息", "阅读器"
+  ],
+  "repository": { "type": "git", "url": "git+https://github.com/zeusxx/dsh-prompt-reader.git" },
+  "homepage": "https://github.com/zeusxx/dsh-prompt-reader#readme",
+  "bugs": { "url": "https://github.com/zeusxx/dsh-prompt-reader/issues" }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" role="img" aria-labelledby="title">
+  <title id="title">Prompt Reader · 双引号</title>
+  <defs>
+    <linearGradient id="ink" x1="0" y1="0" x2=".62" y2="1">
+      <stop stop-color="#2d261f"/>
+      <stop offset="1" stop-color="#191511"/>
+    </linearGradient>
+  </defs>
+  <rect width="180" height="180" rx="39" fill="url(#ink)"/>
+  <path fill="#7cd5c3" d="M32 46H84V94L38 140L51 98H32Z"/>
+  <path fill="#f9f5eb" d="M97 46H149V94L103 140L116 98H97Z"/>
+</svg>
