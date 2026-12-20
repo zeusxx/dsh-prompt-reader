@@ -10,7 +10,7 @@ Prompt Reader 只改变消息的显示方式，不改原文，不额外调用模
 
 [查看市场条目](https://awesome-dsh-plugin.com/zh/p/zeusxx/dsh-prompt-reader/) · [English](./README.md) · [试用示例](#示例消息) · [明暗主题和窄屏截图](./docs/screens.md) · [测试说明](./docs/testing.md)
 
-想在输入时预览排版，可单独搭配 [Composer Live](https://github.com/zeusxx/dsh-composer-live/blob/main/README.zh-CN.md)。
+想在输入时预览排版，可单独搭配 [Composer Live](https://github.com/zeusxx/dsh-composer-live/blob/main/README.zh-CN.md)。发送前还想确认模型和渠道，可以用 [Model Highlight](https://awesome-dsh-plugin.com/zh/p/zeusxx/dsh-model-highlight/) 提醒自己，切回日常模型时保留草稿。
 
 ## 已验证的环境
 

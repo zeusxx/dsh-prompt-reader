@@ -8,7 +8,7 @@ Prompt Reader leaves stored messages untouched and makes no extra model calls. I
 
 [Plugin listing](https://awesome-dsh-plugin.com/p/zeusxx/dsh-prompt-reader/) · [简体中文](./README.zh-CN.md) · [Try a sample](#try-a-sample) · [Screenshots](./docs/screens.md) · [Testing](./docs/testing.md)
 
-For a preview as you type, try [Composer Live](https://github.com/zeusxx/dsh-composer-live). Both plugins work independently.
+For a preview as you type, try [Composer Live](https://github.com/zeusxx/dsh-composer-live). To check the model and provider before sending, use [Model Highlight](https://awesome-dsh-plugin.com/p/zeusxx/dsh-model-highlight/). You can switch back to your daily model without losing your draft. All three plugins work independently.
 
 ## Tested environments
 
