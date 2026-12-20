@@ -1,16 +1,23 @@
 # Prompt Reader
 
-[简体中文](./README.zh-CN.md) · [Try a sample](#try-a-sample) · [Testing](./docs/testing.md)
+Reopen a conversation in [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) and read the tables and checklists in your sent prompts. Long messages stay expanded. Use **Show source** on one message to check its original Markdown, or switch a single text block to monospace to line up a schedule.
 
-Read your **sent messages** as Markdown in [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Web. Check a prompt’s original spelling, line breaks and indentation without leaving the conversation.
+![Align one schedule and check the original prompt](https://raw.githubusercontent.com/zeusxx/dsh-prompt-reader/main/docs/demo-en.gif)
 
-<img src="https://raw.githubusercontent.com/zeusxx/dsh-prompt-reader/main/docs/demo-en.gif" width="760" alt="A sent book club invitation. The schedule switches to monospace, its text is copied and Show source reveals the original Markdown.">
+Prompt Reader leaves stored messages untouched and makes no extra model calls. It skips the full-message source view when attachments, native references or masked content prevent a complete view.
 
-[Still images](./docs/screens.md) show the same example in light and dark mode and on a narrow screen.
+[Plugin listing](https://awesome-dsh-plugin.com/p/zeusxx/dsh-prompt-reader/) · [简体中文](./README.zh-CN.md) · [Try a sample](#try-a-sample) · [Screenshots](./docs/screens.md) · [Testing](./docs/testing.md)
+
+For a preview as you type, try [Composer Live](https://github.com/zeusxx/dsh-composer-live). Both plugins work independently.
+
+## Tested environments
+
+- Tested in Chrome on Windows with DSH Web 0.2.2-rc.5 and 0.3.0-rc.1. The package declares these two versions.
+- A local installation on macOS Desktop 0.2.2-rc.5 was also tested for table and checklist rendering in sent messages.
 
 ## Install
 
-Use the same DSH home and Web profile you normally start. Disable other plugins that replace the text of sent messages before enabling Prompt Reader.
+For DSH Web, use the same DSH home and Web profile you normally start. Disable other plugins that replace the text of sent messages before enabling Prompt Reader.
 
 ```sh
 dsh plugin --profile web add dsh-prompt-reader@0.1.0
@@ -18,7 +25,7 @@ dsh plugin --profile web add dsh-prompt-reader@0.1.0
 
 Restart DSH Web and refresh the page. Open an existing conversation with a formatted prompt. No need to send a new message.
 
-Tested on **DSH Web 0.2.2-rc.5 and 0.3.0-rc.1** in Chrome on Windows. The package declares these two versions. Desktop and other releases are unverified. No extra fonts, skins, editor plugins or build steps are required.
+No extra fonts, skins, editor plugins or build steps are required.
 
 ## What changes
 
@@ -56,7 +63,7 @@ Prompt Reader runs in the browser. It adds no telemetry, model calls, network re
 
 Source view uses only the visible text supplied by DSH. It does not expose model context or reconstruct hidden content. If DSH splits a message into native quotes, references or masked segments, or attaches a file, the whole-message switch is withheld. Pending and queued items have no source button.
 
-To avoid fetching images, text segments containing `![` outside supported code fences are shown literally. Empty Markdown results and unavailable rendering components also fall back to text. The plugin owns the `text` entry in `conversation.user.text.node`. Run only one plugin for that entry. Composer Live can be used separately for the input box.
+To avoid fetching images, text segments containing `![` outside supported code fences are shown literally. Empty Markdown results and unavailable rendering components also fall back to text. The plugin owns the `text` entry in `conversation.user.text.node`. Run only one plugin for that entry.
 
 ## Remove
 

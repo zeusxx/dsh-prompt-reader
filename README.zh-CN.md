@@ -1,16 +1,25 @@
 # Prompt Reader · 已发消息阅读器
 
-[English](./README.md) · [示例消息](#示例消息) · [测试说明](./docs/testing.md)
+**读清发过的表格，核对当时的缩进。**
 
-在 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 网页版里，**发过的消息也能按 Markdown 排版阅读**。需要核对标题、星号或缩进时，点一下这条消息下方的「查看源码」。
+在 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 里打开旧对话，表格和任务清单已经排好，长消息全文展开。点这条消息下方的「查看源码」，就能核对当时发出的 Markdown。时间表没对齐？点那一块的「等宽」，旁边的笔记仍用正文字体。
 
-<img src="https://raw.githubusercontent.com/zeusxx/dsh-prompt-reader/main/docs/demo-zh.gif" width="760" alt="读书会邀请发出后，只把时间表切成等宽字体、复制这段内容，再查看整条消息的源码。">
+![回看已发消息，单独对齐时间表，再核对整条提示词](https://raw.githubusercontent.com/zeusxx/dsh-prompt-reader/main/docs/demo-zh.gif)
 
-也可以看[明暗主题和窄屏截图](./docs/screens.md)。
+Prompt Reader 只改变消息的显示方式，不改原文，不额外调用模型。遇到附件、原生引用或遮罩等情况，无法完整显示正文时，插件会隐藏整条消息的源码入口。
+
+[查看市场条目](https://awesome-dsh-plugin.com/zh/p/zeusxx/dsh-prompt-reader/) · [English](./README.md) · [试用示例](#示例消息) · [明暗主题和窄屏截图](./docs/screens.md) · [测试说明](./docs/testing.md)
+
+想在输入时预览排版，可单独搭配 [Composer Live](https://github.com/zeusxx/dsh-composer-live/blob/main/README.zh-CN.md)。
+
+## 已验证的环境
+
+- Windows Chrome 已验证 DSH Web 0.2.2-rc.5 和 0.3.0-rc.1，安装包声明了这两个版本。
+- macOS 桌面版 0.2.2-rc.5 已通过本地安装验证用户消息中的表格和任务清单排版。
 
 ## 安装
 
-请在平时启动 DSH 的环境里执行下方命令。如果已经启用了其他给已发消息排版的插件，先停用它们。
+以下命令适用于网页版。请在平时启动 DSH 的环境里执行。如果已经启用了其他给已发消息排版的插件，先停用它们。
 
 ```sh
 dsh plugin --profile web add dsh-prompt-reader@0.1.0
@@ -18,7 +27,7 @@ dsh plugin --profile web add dsh-prompt-reader@0.1.0
 
 重启 DSH 网页服务并刷新页面。打开以前发过 Markdown 的会话就能看到效果，无需重新发送消息。
 
-已在 Windows 的 Chrome 浏览器验证 **DSH Web 0.2.2-rc.5 和 0.3.0-rc.1**，安装包声明了这两个版本。桌面应用和其他版本尚未验证。无需另外安装皮肤、字体或输入框插件。
+无需另外安装皮肤、字体或输入框插件。
 
 ## 怎么用
 
@@ -56,7 +65,7 @@ Prompt Reader 只在浏览器里排版，不新增模型调用、联网请求、
 
 「查看源码」只显示 DSH 允许显示的消息文字，不能查看模型上下文，也不会拼回隐藏的内容。消息被 DSH 拆成引用、文件标记或遮罩等多个部分，或带有附件时，不提供整条源码入口。排队和发送中的预览也不加这个按钮。
 
-为避免自动加载图片，未被完整代码块包住的 `![` 会让所在文字段按字面显示。排版结果为空或缺少必要组件时，也会保留原字。插件使用 `conversation.user.text.node` 的 `text` 位置，同一位置请只启用一款插件。需要边写边预览时，可单独搭配 Composer Live。
+为避免自动加载图片，未被完整代码块包住的 `![` 会让所在文字段按字面显示。排版结果为空或缺少必要组件时，也会保留原字。插件使用 `conversation.user.text.node` 的 `text` 位置，同一位置请只启用一款插件。
 
 ## 卸载
 
