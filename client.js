@@ -802,8 +802,13 @@ window.__ModuleLoader__.load({
 
               if (parent) {
                 const box = parent.getBoundingClientRect();
-                const top = end ? box.height * .65 : Math.min(80, box.height / 4);
-                parent.scrollTop += target.getBoundingClientRect().top - box.top - top;
+                const rect = target.getBoundingClientRect();
+                // Inline controls wrap on small screens. Keep the whole last
+                // row above the composer, including its focused Back button.
+                const top = end
+                  ? Math.max(0, (box.height - (returnButton.getBoundingClientRect().bottom - rect.top)) / 3)
+                  : Math.min(80, box.height / 4);
+                parent.scrollTop += rect.top - box.top - top;
               } else target.scrollIntoView({ block: "center" });
               returnButton.focus({ preventScroll: true });
               const marked = end ? view.lastElementChild : el;
