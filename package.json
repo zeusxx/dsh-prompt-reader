@@ -1,7 +1,7 @@
 {
   "name": "dsh-prompt-reader",
-  "version": "0.1.0",
-  "description": "Read sent prompts as Markdown in DeepSeek Harness. Check the source of one message or switch a text block to monospace. DSH 已发消息阅读器，按条核对源码，按块切换字体。",
+  "version": "0.2.0",
+  "description": "Navigate sent prompts in DeepSeek Harness, copy exact Markdown and export tables for Excel. Edit and compare selected blocks with Composer Live. DSH 已发消息阅读器，按块复制、折叠、带回编辑和对比草稿。",
   "author": "zeusxx",
   "license": "MIT",
   "icon": "./assets/icon-180.png",
@@ -29,7 +29,7 @@
   "dsh": {
     "bundle": { "patch": "./cordis.patch.yml" },
     "client": { "inject": [], "platform": "web" },
-    "engines": { "dsh": "0.2.2-rc.5 || 0.3.0-rc.1" }
+    "engines": { "dsh": "0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.4 || 0.3.0-rc.5 || 0.4.0-rc.1 || 0.4.0-rc.2" }
   },
   "keywords": [
     "dsh", "dsh-plugin", "deepseek-harness", "markdown", "user-message",
