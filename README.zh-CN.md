@@ -4,15 +4,17 @@
 
 在 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 打开原来的对话。点「目录」找到活动安排，点表格上方的行列数，即可复制原始 Markdown 或粘贴到 Excel。装有 Composer Live 时，还能把这张表带回草稿，改完时间再和旧表对比。
 
-![读书会示例。定位时间表，带回草稿，再核对改动](https://raw.githubusercontent.com/zeusxx/dsh-prompt-reader/v0.2.0/docs/demo-zh.gif)
+![读书会示例。定位时间表，带回草稿，再核对改动](https://raw.githubusercontent.com/zeusxx/dsh-prompt-reader/v0.2.1/docs/demo-zh.gif)
 
 历史消息始终只读。插件不调用模型，也不会替你发送。
 
-[查看市场条目](https://awesome-dsh-plugin.com/zh/p/zeusxx/dsh-prompt-reader/) · [English](./README.md) · [试用示例](#示例消息) · [明暗主题和窄屏截图](https://github.com/zeusxx/dsh-prompt-reader/blob/v0.2.0/docs/screens.md) · [测试说明](https://github.com/zeusxx/dsh-prompt-reader/blob/v0.2.0/docs/testing.md)
+[查看市场条目](https://awesome-dsh-plugin.com/zh/p/zeusxx/dsh-prompt-reader/) · [English](./README.md) · [试用示例](#示例消息) · [明暗主题和窄屏截图](https://github.com/zeusxx/dsh-prompt-reader/blob/v0.2.1/docs/screens.md) · [测试说明](https://github.com/zeusxx/dsh-prompt-reader/blob/v0.2.1/docs/testing.md)
 
-想在发送前检查排版，可搭配 [Composer Live](https://github.com/zeusxx/dsh-composer-live/blob/v1.1.0/README.zh-CN.md)。需要在切换模型时辨认当前渠道，可单独安装 [Model Highlight](https://awesome-dsh-plugin.com/zh/p/zeusxx/dsh-model-highlight/)。
+想在发送前检查排版，可搭配 [Composer Live](https://github.com/zeusxx/dsh-composer-live/blob/v1.1.1/README.zh-CN.md)。需要在切换模型时辨认当前渠道，可单独安装 [Model Highlight](https://awesome-dsh-plugin.com/zh/p/zeusxx/dsh-model-highlight/)。
 
-## 0.2.0 的适用范围
+**0.2.1** 修复了反色气泡下的菜单文字。点击「更多」或打开目录、源码、清单和对比面板时，文字与底色一起跟随页面切换。固定表头里的链接和粗体沿用气泡配色。
+
+## 0.2.1 的适用范围
 
 - 在 Windows Chrome 的 DSH Web 0.2.2-rc.5、0.3.0-rc.1、0.3.0-rc.4、0.3.0-rc.5、0.4.0-rc.1 和 0.4.0-rc.2 上验证。窄屏截图使用 390 像素的浏览器窗口。
 - 这个版本尚未在 macOS 桌面应用、Safari 或实体手机上复测。
@@ -22,15 +24,15 @@
 以下命令适用于网页版。请在平时启动 DSH 的环境里执行。如果已经启用了其他给已发消息排版的插件，先停用它们。
 
 ```sh
-dsh plugin --profile web add dsh-prompt-reader@0.2.0
+dsh plugin --profile web add dsh-prompt-reader@0.2.1
 ```
 
 重启 DSH 网页服务并刷新页面。打开以前发过 Markdown 的会话就能看到效果，无需重新发送消息。
 
-只使用阅读、复制、折叠和筛选时，装 Prompt Reader 就够了。需要在输入框继续改写时，再安装 [Composer Live](https://github.com/zeusxx/dsh-composer-live/blob/v1.1.0/README.zh-CN.md) 并重启网页服务。
+只使用阅读、复制、折叠和筛选时，装 Prompt Reader 就够了。需要在输入框继续改写时，再安装 [Composer Live](https://github.com/zeusxx/dsh-composer-live/blob/v1.1.1/README.zh-CN.md) 并重启网页服务。
 
 ```sh
-dsh plugin --profile web add dsh-composer-live@1.1.0
+dsh plugin --profile web add dsh-composer-live@1.1.1
 ```
 
 ## 怎么用

@@ -1103,6 +1103,12 @@ window.__ModuleLoader__.load({
     }
 
     const styles = `
+/* Popovers keep their DOM ancestors. Capture a matched pair before a skin
+   reverses the message bubble's text without changing the page background. */
+body {
+  --dpr-page-ink: var(--dsw-alias-label-primary, CanvasText);
+  --dpr-page-bg: var(--dsw-alias-bg-base, Canvas);
+}
 [data-message-bubble]:has(.dpr-reader) { min-width: 0; box-sizing: border-box; }
 .dpr-reader { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 .dpr-formatted > * + * { margin-top: .8em; }
@@ -1160,8 +1166,9 @@ window.__ModuleLoader__.load({
 .dpr-scope {
   display: block; width: calc(100% - 16px); padding: 7px 9px; margin: 0 8px 9px; min-height: 34px;
   font: inherit; border: 1px solid color-mix(in srgb,currentColor 25%,transparent);
-  border-radius: 7px; background: var(--dsw-alias-bg-base,Canvas); color: inherit;
+  border-radius: 7px;
 }
+.dpr-panel :is(.dpr-scope, .dpr-scope option) { background: var(--dpr-page-bg); color: var(--dpr-page-ink); }
 .dpr-change { display: flex; gap: 8px; align-items: flex-start; padding: 5px 8px; font-size: 13px; }
 .dpr-change.dpr-before { background: color-mix(in srgb,#db635b 14%, transparent); border-inline-start: 3px solid #c65b53; }
 .dpr-change.dpr-after { background: color-mix(in srgb,#36ac82 15%, transparent); border-inline-start: 3px solid #31936d; }
@@ -1178,8 +1185,11 @@ window.__ModuleLoader__.load({
 .dpr-sheet table { border-collapse: separate; border-spacing: 0; margin: 0; }
 .dpr-sheet :is(th,td) { min-width: 7em; max-width: 38ch; white-space: pre-wrap; overflow-wrap: anywhere; }
 .dpr-reader .dpr-sheet thead th {
-  position: sticky; top: 0; z-index: 1; color: var(--dsw-alias-label-primary,CanvasText);
-  background: color-mix(in srgb, currentColor 7%, var(--dsw-alias-bg-base,Canvas));
+  position: sticky; top: 0; z-index: 1;
+  /* Keep the opaque sticky row on the same palette as its nested links and bold labels. */
+  --dpr-table-bg: var(--op-bubble-bg, var(--ic-bubble-bg, var(--cf-bubble-bg, var(--dpr-page-bg))));
+  color: var(--op-bubble-fg, var(--ic-bubble-fg, var(--cf-bubble-fg, var(--dpr-page-ink))));
+  background: color-mix(in srgb, currentColor 5%, var(--dpr-table-bg));
   box-shadow: 0 1px 0 color-mix(in srgb, currentColor 13%, transparent);
 }
 .dpr-formatted :not(pre) > code { display: inline; overflow-wrap: anywhere; white-space: pre-wrap;
@@ -1248,6 +1258,7 @@ window.__ModuleLoader__.load({
   color: inherit; font: inherit; cursor: pointer; padding: 4px 8px; user-select: none;
 }
 .dpr-reader .dpr-action { opacity: .79; font-weight: 500; }
+.dpr-tools .dpr-action { opacity: 1; }
 .dpr-bar:not(.dpr-section) .dpr-action:first-child { background: color-mix(in srgb,currentColor 5%, transparent); }
 .dpr-action[aria-haspopup]::after {
   content: ""; flex: none; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1.4px 1.4px 0;
@@ -1267,12 +1278,12 @@ window.__ModuleLoader__.load({
   position: fixed; z-index: 2147483000; inset: auto; width: max-content; min-width: min(225px,90vw);
   max-width: min(410px,100vw - 16px); max-height: calc(100dvh - 16px); margin: 0; padding: 6px;
   display: flex; flex-direction: column; box-sizing: border-box; border-radius: 13px; white-space: normal;
-  color: var(--dsw-alias-label-primary, CanvasText); background: var(--dsw-alias-bg-base, Canvas);
+  color: var(--dpr-page-ink); background: var(--dpr-page-bg);
   border: 1px solid color-mix(in srgb,currentColor 15%, transparent); box-shadow: 0 9px 32px #0002, 0 2px 4px #0001;
 }
 .dpr-panel-title { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 600;
   padding-inline-start: 9px; padding-bottom: 4px; overflow-wrap: anywhere; border-bottom: 1px solid color-mix(in srgb,currentColor 10%,transparent); }
-.dpr-reader .dpr-close { font-size: 19px; opacity: .7; flex: none; }
+.dpr-reader .dpr-close { font-size: 19px; opacity: .85; flex: none; }
 .dpr-options { padding-top: 4px; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .dpr-panel .dpr-option { display: flex; width: 100%; min-height: 35px; text-align: start; padding-inline: 10px; }
 .dpr-note:not(:empty) { padding: 6px 10px; font-size: 12px; }
@@ -1281,7 +1292,7 @@ window.__ModuleLoader__.load({
 .dpr-nav :is(.dpr-contents,.dpr-end) { border: 1px solid color-mix(in srgb,currentColor 17%,transparent); font-size: 13px; }
 .dpr-bottom { text-align: right; }
 .dpr-panel .dpr-block-source { white-space: pre; tab-size: 4; }
-.dpr-panel .dpr-line { min-width: 3ch; text-align: end; font-variant-numeric: tabular-nums; opacity: .6; font-size: 12px; }
+.dpr-panel .dpr-line { min-width: 3ch; text-align: end; font-variant-numeric: tabular-nums; opacity: .8; font-size: 12px; }
 .dpr-panel .dpr-caption { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .dpr-panel .dpr-end { margin-top: 4px; border-top: 1px solid color-mix(in srgb,currentColor 10%,transparent); }
 .dpr-reader .dpr-return { font-size: 13px; opacity: 1; text-decoration: underline; text-underline-offset: 3px; }

@@ -1,6 +1,6 @@
 {
   "name": "dsh-prompt-reader",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Navigate sent prompts in DeepSeek Harness, copy exact Markdown and export tables for Excel. Edit and compare selected blocks with Composer Live. DSH 已发消息阅读器，按块复制、折叠、带回编辑和对比草稿。",
   "author": "zeusxx",
   "license": "MIT",

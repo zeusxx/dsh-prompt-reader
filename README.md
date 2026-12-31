@@ -4,13 +4,15 @@
 
 Open an old conversation in [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness). Use **Contents** to find the right table, then click the row and column count to copy its original Markdown or paste the values into Excel. With Composer Live, you can bring that table into a draft and compare the changes.
 
-![Find the schedule, edit a copy in the draft and check the changed time](https://raw.githubusercontent.com/zeusxx/dsh-prompt-reader/v0.2.0/docs/demo-en.gif)
+![Find the schedule, edit a copy in the draft and check the changed time](https://raw.githubusercontent.com/zeusxx/dsh-prompt-reader/v0.2.1/docs/demo-en.gif)
 
 Sent messages stay read-only. These actions never send a message or call a model.
 
-[Plugin listing](https://awesome-dsh-plugin.com/p/zeusxx/dsh-prompt-reader/) · [简体中文](./README.zh-CN.md) · [Try a sample](#try-a-sample) · [Screenshots](https://github.com/zeusxx/dsh-prompt-reader/blob/v0.2.0/docs/screens.md) · [Testing](https://github.com/zeusxx/dsh-prompt-reader/blob/v0.2.0/docs/testing.md)
+[Plugin listing](https://awesome-dsh-plugin.com/p/zeusxx/dsh-prompt-reader/) · [简体中文](./README.zh-CN.md) · [Try a sample](#try-a-sample) · [Screenshots](https://github.com/zeusxx/dsh-prompt-reader/blob/v0.2.1/docs/screens.md) · [Testing](https://github.com/zeusxx/dsh-prompt-reader/blob/v0.2.1/docs/testing.md)
 
 Pair with [Composer Live](https://github.com/zeusxx/dsh-composer-live) for live editing. [Model Highlight](https://awesome-dsh-plugin.com/p/zeusxx/dsh-model-highlight/) can also show the active model and provider. Each plugin works independently.
+
+**0.2.1** keeps menus readable when the message bubble reverses the page colors. More, Contents, source previews, task lists and comparisons now use the page palette. Sticky headers keep links and bold text on the bubble palette.
 
 ## Tested environments
 
@@ -22,7 +24,7 @@ Pair with [Composer Live](https://github.com/zeusxx/dsh-composer-live) for live 
 For DSH Web, use the same DSH home and Web profile you normally start. Disable other plugins that replace the text of sent messages before enabling Prompt Reader.
 
 ```sh
-dsh plugin --profile web add dsh-prompt-reader@0.2.0
+dsh plugin --profile web add dsh-prompt-reader@0.2.1
 ```
 
 Restart DSH Web and refresh the page. Open an existing conversation with a formatted prompt. No need to send a new message.
@@ -30,7 +32,7 @@ Restart DSH Web and refresh the page. Open an existing conversation with a forma
 Reading, copying, filtering and collapsing work with Prompt Reader alone. For draft editing and comparisons, add the optional companion and restart DSH Web.
 
 ```sh
-dsh plugin --profile web add dsh-composer-live@1.1.0
+dsh plugin --profile web add dsh-composer-live@1.1.1
 ```
 
 ## What changes

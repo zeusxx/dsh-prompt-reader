@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 (2026-12-31)
+
+- Fix unreadable menus, source previews, copy notices and comparisons inside inverted message bubbles. Keep foreground and background paired when switching themes.
+- Keep links and bold text readable in sticky table headers. Improve visibility of the More button, line numbers and close control.
+
 ## 0.2.0 (2026-12-31)
 
 - Navigate by heading, table, checklist, code or long material. Jump to the final request and back.
